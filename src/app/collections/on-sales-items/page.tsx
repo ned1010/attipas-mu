@@ -1,7 +1,21 @@
+import type { Metadata } from 'next';
 import Nav from "@/components/Nav";
 import Footer from "@/components/Footer";
 import ShopProductsGrid from "@/components/ProductGrid";
 import Link from "next/link";
+
+export const metadata: Metadata = {
+  title: 'Sale Items',
+  description: 'Shop discounted Attipas baby and toddler shoes. Premium quality at reduced prices — limited time offers on our breathable, flexible footwear in Mauritius.',
+  openGraph: {
+    title: 'Sale Items | Attipas MU',
+    description: 'Shop discounted Attipas baby and toddler shoes. Premium quality at reduced prices.',
+    type: 'website',
+  },
+  alternates: {
+    canonical: '/collections/on-sales-items',
+  },
+};
 
 export default function OnSalesItemsPage() {
   return (

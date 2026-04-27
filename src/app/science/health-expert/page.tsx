@@ -1,6 +1,20 @@
+import type { Metadata } from 'next';
 import Nav from "@/components/Nav";
 import Footer from "@/components/Footer";
 import Link from "next/link";
+
+export const metadata: Metadata = {
+  title: 'Health Expert Recommendations',
+  description: 'Discover why health experts and podiatrists recommend Attipas baby shoes for healthy foot development. Read professional endorsements and scientific backing.',
+  openGraph: {
+    title: 'Health Expert Recommendations | Attipas MU',
+    description: 'Discover why health experts and podiatrists recommend Attipas baby shoes for healthy foot development.',
+    type: 'article',
+  },
+  alternates: {
+    canonical: '/science/health-expert',
+  },
+};
 
 const HealthExpertPage = () => {
     return (

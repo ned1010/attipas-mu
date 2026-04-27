@@ -1,8 +1,16 @@
-"use client";
-
+import type { Metadata } from 'next';
 import React, { Suspense } from 'react';
 import SearchContent from '@/components/SearchContent';
 import { Loader2 } from 'lucide-react';
+
+export const metadata: Metadata = {
+  title: 'Search',
+  description: 'Search for Attipas baby and toddler shoes by model, colour, or size. Find the perfect pair for healthy foot development.',
+  robots: {
+    index: false,
+    follow: true,
+  },
+};
 import Nav from '@/components/Nav';
 import Footer from '@/components/Footer';
 

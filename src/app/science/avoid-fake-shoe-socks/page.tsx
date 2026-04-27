@@ -1,6 +1,20 @@
+import type { Metadata } from 'next';
 import Nav from "@/components/Nav";
 import Footer from "@/components/Footer";
 import Link from "next/link";
+
+export const metadata: Metadata = {
+  title: 'How to Avoid Fake Attipas Shoe Socks',
+  description: 'Learn how to identify genuine Attipas baby shoes and avoid counterfeit products. Protect your child with authentic, safety-tested footwear from the official Mauritius store.',
+  openGraph: {
+    title: 'How to Avoid Fake Attipas Shoe Socks | Attipas MU',
+    description: 'Learn how to identify genuine Attipas baby shoes and avoid counterfeit products.',
+    type: 'article',
+  },
+  alternates: {
+    canonical: '/science/avoid-fake-shoe-socks',
+  },
+};
 
 const AvoidFakeShoeSocksPage = () => {
     return (

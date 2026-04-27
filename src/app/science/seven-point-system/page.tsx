@@ -1,8 +1,20 @@
-"use client";
-
+import type { Metadata } from 'next';
 import Nav from "@/components/Nav";
 import Footer from "@/components/Footer";
 import Link from "next/link";
+
+export const metadata: Metadata = {
+  title: 'The 7-Point System - Science Behind Attipas',
+  description: 'Learn about the Attipas 7-point shoe science system — designed by podiatrists to support healthy baby foot development through flexible, breathable, barefoot-like footwear.',
+  openGraph: {
+    title: 'The 7-Point System | Attipas MU',
+    description: 'Learn about the Attipas 7-point shoe science system — designed for healthy baby foot development.',
+    type: 'article',
+  },
+  alternates: {
+    canonical: '/science/seven-point-system',
+  },
+};
 import Image from "next/image";
 import { Microscope, Heart, Shield, Zap, Droplets, Feather, Users } from 'lucide-react';
 import FAQ from "@/components/FAQ";

@@ -1,6 +1,20 @@
+import type { Metadata } from 'next';
 import Nav from "@/components/Nav";
 import Footer from "@/components/Footer";
 import Link from 'next/link';
+
+export const metadata: Metadata = {
+  title: 'All Shoe Models',
+  description: 'Explore all Attipas baby and toddler shoe models — from Endangered Animal to Butterfly, Whale, and more. Breathable, flexible designs for healthy foot development.',
+  openGraph: {
+    title: 'All Shoe Models | Attipas MU',
+    description: 'Explore all Attipas baby and toddler shoe models. Breathable, flexible designs for healthy foot development.',
+    type: 'website',
+  },
+  alternates: {
+    canonical: '/models',
+  },
+};
 import Image from 'next/image';
 import { Home } from 'lucide-react';
 import { MODELS_DATA } from '@/lib/models.utils';

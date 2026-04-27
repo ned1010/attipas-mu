@@ -1,8 +1,19 @@
-"use client";
-
+import type { Metadata } from 'next';
 import Nav from "@/components/Nav";
 import Footer from "@/components/Footer";
 import Link from "next/link";
+
+export const metadata: Metadata = {
+  title: 'Return Policy',
+  description: 'Learn about the Attipas MU return and refund policy. We want you to be completely satisfied with your baby shoe purchase.',
+  alternates: {
+    canonical: '/return-policy',
+  },
+  robots: {
+    index: false,
+    follow: true,
+  },
+};
 import { Package, AlertCircle, MapPin, Clock, FileText, Mail } from 'lucide-react';
 
 const ReturnPolicyHero = () => {

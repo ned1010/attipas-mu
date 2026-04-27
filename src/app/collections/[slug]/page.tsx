@@ -1,5 +1,6 @@
 
 
+import type { Metadata } from "next";
 import Nav from "@/components/Nav";
 import Footer from "@/components/Footer";
 import ShopProductsGrid from "@/components/ProductGrid";
@@ -79,6 +80,31 @@ const FEATURES = {
         ],
         description: "Our toddler skin shoes feature innovative design elements that prioritize natural foot development while providing essential protection and practical functionality for active toddlers."
     },
+}
+
+export async function generateMetadata({ params }: CollectionPageProps): Promise<Metadata> {
+    const { slug } = await params;
+
+    if (!(slug in COLLECTIONS)) {
+        return { title: 'Collection Not Found' };
+    }
+
+    const collection = COLLECTIONS[slug as CollectionSlug];
+    const title = collection.title;
+    const description = collection.description || `Shop our ${collection.title} collection. Premium Attipas baby and toddler footwear in Mauritius.`;
+
+    return {
+        title,
+        description,
+        openGraph: {
+            title,
+            description,
+            type: 'website',
+        },
+        alternates: {
+            canonical: `/collections/${slug}`,
+        },
+    };
 }
 
 export default async function CollectionPage({ params }: CollectionPageProps) {

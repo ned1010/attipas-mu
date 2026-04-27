@@ -1,8 +1,19 @@
-"use client";
-
+import type { Metadata } from 'next';
 import Nav from "@/components/Nav";
 import Footer from "@/components/Footer";
 import Link from "next/link";
+
+export const metadata: Metadata = {
+  title: 'Terms & Conditions',
+  description: 'Read the Attipas MU terms and conditions governing use of our website and purchase of our baby and toddler footwear products in Mauritius.',
+  alternates: {
+    canonical: '/terms-and-conditions',
+  },
+  robots: {
+    index: false,
+    follow: true,
+  },
+};
 import { CreditCard, Package, Truck, RefreshCw, AlertTriangle, Shield, Scale, Mail } from 'lucide-react';
 
 const TermsHero = () => {

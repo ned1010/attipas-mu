@@ -1,3 +1,5 @@
+"use client";
+
 import { useSearchParams } from 'next/navigation';
 import { useSearch, SearchFilters } from '@/contexts/search-context';
 import SearchComponent from '@/components/SearchComponent';

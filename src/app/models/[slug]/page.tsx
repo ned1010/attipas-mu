@@ -1,15 +1,55 @@
 
+import type { Metadata } from 'next';
 import Nav from "@/components/Nav";
 import Footer from "@/components/Footer";
 import Link from 'next/link';
 import { ChevronLeft, ChevronRight, Home } from 'lucide-react';
 import ModelSelectionModal from '@/components/modelSelectionModal';
-import { getModelBySlug, getAdjacentModels } from '@/lib/models.utils';
+import { getModelBySlug, getAdjacentModels, MODELS_DATA } from '@/lib/models.utils';
 import { notFound } from 'next/navigation';
 import ContactSupport from "@/components/ContactSupport";
 import ModelContent from '@/components/ModelContent';
+import { breadcrumbSchema } from '@/lib/structured-data';
+
 interface ModelPageProps {
     params: Promise<{ slug: string }>;
+}
+
+export async function generateStaticParams() {
+    return Object.keys(MODELS_DATA).map(slug => ({ slug }));
+}
+
+export async function generateMetadata({ params }: ModelPageProps): Promise<Metadata> {
+    const { slug } = await params;
+    const model = getModelBySlug(slug);
+
+    if (!model) {
+        return { title: 'Model Not Found' };
+    }
+
+    const title = `${model.name} - Attipas Baby Shoes`;
+    const description = `Discover the Attipas ${model.name} — premium baby and toddler shoes made with ${model.specifications.upper}. Designed for healthy foot development. Shop in Mauritius.`;
+    const image = model.galleryImages[0];
+
+    return {
+        title,
+        description,
+        openGraph: {
+            title,
+            description,
+            type: 'website',
+            images: image ? [{ url: image, width: 800, height: 800, alt: `Attipas ${model.name}` }] : [],
+        },
+        twitter: {
+            card: 'summary_large_image',
+            title,
+            description,
+            images: image ? [image] : [],
+        },
+        alternates: {
+            canonical: `/models/${slug}`,
+        },
+    };
 }
 
 export default async function ModelPage({ params }: ModelPageProps) {
@@ -22,8 +62,18 @@ export default async function ModelPage({ params }: ModelPageProps) {
 
     const { prev: prevModel, next: nextModel } = getAdjacentModels(slug);
 
+    const jsonLd = breadcrumbSchema([
+        { name: 'Home', url: 'https://attipas.mu' },
+        { name: 'Models', url: 'https://attipas.mu/models' },
+        { name: model.name, url: `https://attipas.mu/models/${slug}` },
+    ]);
+
     return (
         <div className="min-h-screen bg-background">
+            <script
+                type="application/ld+json"
+                dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+            />
             <Nav />
             <main className=" w-full">
                 <div className="container mx-auto px-4 py-6 ">
